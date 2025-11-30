@@ -1,0 +1,276 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h2 {
+  color: #34495e;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+}
+
+h3 {
+  color: #34495e;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* Input Section */
+.input-section {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.capacity-input {
+  margin-bottom: 20px;
+}
+
+.capacity-input label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.capacity-input input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 200px;
+}
+
+.item-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.item-input input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.item-input button {
+  padding: 8px 20px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.item-input button:hover {
+  background-color: #2980b9;
+}
+
+/* Items List */
+.items-list {
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+table thead {
+  background-color: #34495e;
+  color: white;
+}
+
+table th,
+table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+table th {
+  font-weight: bold;
+}
+
+table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+table tbody tr.selected {
+  background-color: #d4edda;
+  font-weight: bold;
+}
+
+.remove-btn {
+  padding: 6px 12px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.3s;
+}
+
+.remove-btn:hover {
+  background-color: #c0392b;
+}
+
+.solve-btn {
+  padding: 12px 30px;
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+}
+
+.solve-btn:hover:not(:disabled) {
+  background-color: #229954;
+}
+
+.solve-btn:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+}
+
+/* Results Section */
+.results-section {
+  margin-top: 40px;
+}
+
+.result-summary {
+  background: #e8f5e9;
+  border-left: 4px solid #27ae60;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.summary-item .label {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.summary-item .value {
+  color: #27ae60;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Selected Items */
+.selected-items {
+  margin-bottom: 30px;
+}
+
+.selected-items p {
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+/* Dynamic Programming Table */
+.dp-table-section {
+  margin-top: 30px;
+}
+
+.dp-explanation {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  color: #856404;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+.dp-table {
+  font-size: 14px;
+  min-width: 100%;
+}
+
+.dp-table th,
+.dp-table td {
+  min-width: 40px;
+  text-align: center;
+  padding: 8px;
+}
+
+.dp-table .row-header {
+  background-color: #ecf0f1;
+  font-weight: bold;
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.dp-table thead .row-header {
+  background-color: #34495e;
+  color: white;
+}
+
+.dp-table tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.dp-table td.final-result {
+  background-color: #ffd700;
+  font-weight: bold;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .item-input {
+    flex-direction: column;
+  }
+
+  .item-input input,
+  .item-input button {
+    width: 100%;
+  }
+
+  .summary-item {
+    flex-direction: column;
+  }
+
+  .summary-item .value {
+    margin-top: 5px;
+  }
+}

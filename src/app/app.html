@@ -1,0 +1,145 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <!-- Input Section -->
+  <div class="input-section">
+    <h2>Configure Problem</h2>
+    
+    <div class="capacity-input">
+      <label for="capacity">Knapsack Capacity:</label>
+      <input 
+        type="number" 
+        id="capacity" 
+        [(ngModel)]="capacity" 
+        min="1"
+        placeholder="Enter capacity">
+    </div>
+
+    <h3>Add Items</h3>
+    <div class="item-input">
+      <input 
+        type="text" 
+        [(ngModel)]="itemName" 
+        placeholder="Item name"
+        (keyup.enter)="addItem()">
+      <input 
+        type="number" 
+        [(ngModel)]="itemWeight" 
+        min="1"
+        placeholder="Weight"
+        (keyup.enter)="addItem()">
+      <input 
+        type="number" 
+        [(ngModel)]="itemValue" 
+        min="1"
+        placeholder="Value"
+        (keyup.enter)="addItem()">
+      <button (click)="addItem()">Add Item</button>
+    </div>
+
+    <!-- Items List -->
+    <div class="items-list" *ngIf="items.length > 0">
+      <h3>Items</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Weight</th>
+            <th>Value</th>
+            <th>Value/Weight</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of items; let i = index" [class.selected]="isItemSelected(item)">
+            <td>{{ item.name }}</td>
+            <td>{{ item.weight }}</td>
+            <td>{{ item.value }}</td>
+            <td>{{ (item.value / item.weight).toFixed(2) }}</td>
+            <td>
+              <button class="remove-btn" (click)="removeItem(i)">Remove</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="solve-btn" (click)="solve()" [disabled]="items.length === 0 || !capacity">
+      Solve Knapsack Problem
+    </button>
+  </div>
+
+  <!-- Results Section -->
+  <div class="results-section" *ngIf="result">
+    <h2>Results</h2>
+    
+    <div class="result-summary">
+      <div class="summary-item">
+        <span class="label">Maximum Value:</span>
+        <span class="value">{{ result.maxValue }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Total Weight:</span>
+        <span class="value">{{ getTotalWeight() }} / {{ capacity }}</span>
+      </div>
+    </div>
+
+    <!-- Selected Items -->
+    <div class="selected-items">
+      <h3>Selected Items</h3>
+      <div *ngIf="result.selectedItems.length > 0; else noItems">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Weight</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of result.selectedItems">
+              <td>{{ item.name }}</td>
+              <td>{{ item.weight }}</td>
+              <td>{{ item.value }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #noItems>
+        <p>No items selected</p>
+      </ng-template>
+    </div>
+
+    <!-- Dynamic Programming Table -->
+    <div class="dp-table-section">
+      <h3>Dynamic Programming Table</h3>
+      <p class="dp-explanation">
+        Each cell [i][w] represents the maximum value achievable using the first i items with capacity w.
+      </p>
+      
+      <div class="table-container">
+        <table class="dp-table">
+          <thead>
+            <tr>
+              <th class="row-header">Items \ Capacity</th>
+              <th *ngFor="let w of [].constructor(capacity! + 1); let i = index">{{ i }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of result.dpTable; let i = index">
+              <td class="row-header">
+                <span *ngIf="i === 0">∅</span>
+                <span *ngIf="i > 0">{{ items[i-1].name }}</span>
+              </td>
+              <td *ngFor="let cell of row; let j = index" 
+                  [class]="getCellClass(i, j)">
+                {{ cell }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
